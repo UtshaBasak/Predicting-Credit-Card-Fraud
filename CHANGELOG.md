@@ -19,6 +19,6 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The submitted `submission.csv` (public leaderboard AUC 0.95259).
 - Project files: README, MIT licence, code of conduct, contributing and security policies,
   issue and pull request templates, CI (lint, types, Markdown), CodeQL, OpenSSF Scorecard,
-  Super-Linter, GitGuardian, PR-Agent, a clone counter, Dependabot and pre-commit.
+  Super-Linter, GitGuardian, PR-Agent, Dependabot and pre-commit.
 
 [1.0.0]: https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/commits/main

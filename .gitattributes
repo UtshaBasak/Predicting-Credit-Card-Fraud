@@ -1,0 +1,10 @@
+# Normalise line endings in the repository; check out with LF everywhere.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF.
+*.ps1 text eol=crlf
+
+# Binary files.
+*.npy binary
+*.npz binary
+*.png binary

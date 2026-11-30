@@ -1,0 +1,13 @@
+# Ruff settings for the scripts (lint + format). Research scripts, so a 120-character line.
+line-length = 120
+target-version = "py313"
+
+[lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4"]
+ignore = [
+    "E731", # short lambda helpers (logit, rank) read better inline
+    "SIM115", # one-line log appends are deliberate
+    "E741", # O / T are the out-of-fold and test prediction matrices throughout
+    "C408", # dict(...) keyword style for model parameter sets
+    "SIM108", # explicit if/else kept where a comment explains each branch
+]

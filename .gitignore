@@ -1,0 +1,34 @@
+# Competition and original data (Kaggle terms: do not redistribute; download from Kaggle)
+train.csv
+test.csv
+sample_submission.csv
+credit_card_fraud_2026.csv
+
+# Third-party downloads (public prediction banks, other people's notebooks)
+public/
+Kaggle_code/
+
+# Generated artefacts
+oof/
+lm_out/
+nn_out/
+catboost_info/
+bank.npz
+submission_candidate.csv
+submission_backup*.csv
+*.log
+
+# Python / editor / secrets
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+.kaggle/
+kaggle.json
+access_token
+.env
+
+# Local tool caches
+.mypy_cache/
+.ruff_cache/

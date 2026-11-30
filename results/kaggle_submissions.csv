@@ -1,0 +1,4 @@
+ref,fileName,date,description,status,publicScore,privateScore
+59157959,submission_candidate.csv,2026-11-30 12:38:40.867000,,SubmissionStatus.COMPLETE,0.95256,
+58576457,submission.csv,2026-11-19 19:26:34.470000,,SubmissionStatus.COMPLETE,0.95259,
+58574961,submission.csv,2026-11-19 18:39:23.260000,,SubmissionStatus.COMPLETE,0.95065,

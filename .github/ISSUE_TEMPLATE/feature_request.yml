@@ -1,0 +1,16 @@
+name: Idea or question
+description: Suggest an improvement or ask about the approach.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea or question
+      description: What would you change or like to know, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Any CV or leaderboard numbers that support the idea.

@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- CI, CodeQL, Lint, OpenSSF Scorecard, GitGuardian and Dependabot badges in the README.
+
+### Fixed
+
+- Files are now closed after writing, and other CodeQL findings are resolved.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added
@@ -21,4 +31,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   issue and pull request templates, CI (lint, types, Markdown), CodeQL, OpenSSF Scorecard,
   Super-Linter, GitGuardian, PR-Agent, Dependabot and pre-commit.
 
+[Unreleased]: https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/compare/53fac9e...HEAD
 [1.0.0]: https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/commits/main

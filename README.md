@@ -149,17 +149,7 @@ These tables are written by `make_results.py` from `oof/`, `results/stack_cv.csv
 | Spline logistic regression (`lr`) | 0.94346 |
 | **Final stack** (191 members, C=0.1, nested CV) | **0.95243** |
 
-| Kaggle submission | Date (UTC) | Public leaderboard AUC |
-| --- | --- | --- |
-| `submission.csv` | 2026-11-19 18:39 | 0.95065 |
-| `submission.csv` | 2026-11-19 19:26 | 0.95259 |
-| `submission_candidate.csv` | 2026-11-30 12:38 | 0.95256 |
-
 <!-- results:end -->
-
-The submitted `submission.csv` comes from the stack run of 19 November 2026 (181 members). Adding
-TabM, RealMLP, the language model and extra seeds later gave 191 members and the same nested CV,
-so the submitted file was kept.
 
 ## Privacy and safety
 

@@ -4,6 +4,7 @@
 [![CI](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/ci.yml/badge.svg)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/codeql.yml/badge.svg)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/codeql.yml)
 [![Lint](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/lint.yml/badge.svg)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/lint.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/UtshaBasak/Predicting-Credit-Card-Fraud/badge)](https://scorecard.dev/viewer/?uri=github.com/UtshaBasak/Predicting-Credit-Card-Fraud)
 [![GitGuardian scan](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/gitguardian.yml/badge.svg)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/gitguardian.yml)
 [![Dependabot](https://img.shields.io/badge/dependabot-enabled-025E8C?logo=dependabot)](.github/dependabot.yml)
 

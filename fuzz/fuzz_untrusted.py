@@ -2,7 +2,7 @@
 rejected with UntrustedFileError, never crash, unpickle or allocate more than the input size.
 
 Linux only (atheris has no Windows wheels). Run from the repository root:
-    PYTHONPATH=. python fuzz/fuzz_untrusted.py -max_total_time=60
+    PYTHONPATH=. uv run python fuzz/fuzz_untrusted.py -max_total_time=60
 """
 
 import sys

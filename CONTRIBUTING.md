@@ -25,8 +25,8 @@ pre-commit install
 
 ```bash
 pre-commit run --all-files   # Ruff (lint + format), mypy, markdownlint, gitleaks, file checks
-pip install --require-hashes -r requirements-dev.txt
-pytest                       # unit tests for untrusted.py
+uv sync --locked             # test and fuzzing tools, from uv.lock
+uv run pytest                # unit tests for untrusted.py
 ```
 
 CI runs the same checks, plus a two-minute Atheris fuzz run of `untrusted.py` on Linux. If a change touches models or the stack, rerun `bash restack.sh` and

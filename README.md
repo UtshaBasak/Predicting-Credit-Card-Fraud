@@ -189,14 +189,14 @@ so the submitted file was kept.
 ```bash
 pre-commit install            # optional: run the checks before each commit
 pre-commit run --all-files    # Ruff, mypy, markdownlint, gitleaks and file checks
-pip install --require-hashes -r requirements-dev.txt
-pytest                        # unit tests for untrusted.py, on synthetic arrays
+uv sync --locked              # test and fuzzing tools, from uv.lock
+uv run pytest                 # unit tests for untrusted.py, on synthetic arrays
 ```
 
 The fuzz target runs on Linux only, because Atheris has no Windows wheels:
 
 ```bash
-PYTHONPATH=. python fuzz/fuzz_untrusted.py -max_total_time=60
+PYTHONPATH=. uv run python fuzz/fuzz_untrusted.py -max_total_time=60
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how changes are made.

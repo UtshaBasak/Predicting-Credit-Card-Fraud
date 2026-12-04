@@ -52,9 +52,9 @@ jobs:
         with:
           python-version: "3.13"
       # Only untrusted.py is testable without the competition data; tests use synthetic arrays.
-      # requirements-dev.txt is a hashed lock file; --no-build installs wheels only.
+      # uv.lock pins every test tool with hashes; --no-build installs wheels only.
       - name: Install test tools
-        run: uv venv && uv pip sync --require-hashes --no-build requirements-dev.txt
+        run: uv sync --locked --no-build
       - name: Pytest
         run: .venv/bin/pytest
 
@@ -70,7 +70,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install fuzzing tools
-        run: uv venv && uv pip sync --require-hashes --no-build requirements-dev.txt
+        run: uv sync --locked --no-build
       - name: Fuzz the untrusted-file reader for 2 minutes
         env:
           PYTHONPATH: .

@@ -1,5 +1,12 @@
 # Predicting Credit Card Fraud
 
+<!-- Build and security -->
+[![CI](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/ci.yml/badge.svg)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/codeql.yml/badge.svg)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/codeql.yml)
+[![Lint](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/lint.yml/badge.svg)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/lint.yml)
+[![GitGuardian scan](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/gitguardian.yml/badge.svg)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/gitguardian.yml)
+[![Dependabot](https://img.shields.io/badge/dependabot-enabled-025E8C?logo=dependabot)](.github/dependabot.yml)
+
 <!-- Package -->
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue?logo=python&logoColor=white)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)

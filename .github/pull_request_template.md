@@ -11,6 +11,7 @@
 ## Checks
 
 - [ ] `pre-commit run --all-files` passes (Ruff lint and format, mypy, markdownlint, gitleaks)
+- [ ] `pytest` passes
 - [ ] Results tables regenerated with `python make_results.py` if scores changed
 - [ ] README and `CHANGELOG.md` updated where relevant
 - [ ] No secrets, datasets, downloaded files or large generated files added

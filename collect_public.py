@@ -5,17 +5,21 @@ Run with: python -P -E collect_public.py"""
 import glob
 import os
 import re
+import sys
 
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
 from sklearn.metrics import roc_auc_score
+
+# -P keeps the script's folder off sys.path; add back only this repository, for its own helper module.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from untrusted import load_npy, load_npz, skip_reason  # noqa: E402
 
 NTR, NTE = 699960, 299984
 y = pd.read_csv("train.csv", usecols=["is_fraud"]).is_fraud.astype(int).values
-ref_test = np.load("oof/te_glmb_art_test.npy")  # our best member, for a test-order sanity check
+ref_test = load_npy("oof/te_glmb_art_test.npy")  # our best member, for a test-order sanity check
 EXCLUDE = re.compile(r"anchor|stack|blend|ladder|board|steer", re.I)
-L = lambda p: np.load(p, allow_pickle=False)
+L = load_npy  # no pickle; header checked against the file size before reading
 M: dict[str, tuple[np.ndarray, np.ndarray]] = {}
 
 
@@ -24,15 +28,9 @@ def add(name, o, t):
     if EXCLUDE.search(name):
         print(f"skip (excluded)  {name}")
         return
-    if len(o) != NTR or len(t) != NTE:
-        print(f"skip (shape {len(o)},{len(t)}) {name}")
-        return
-    if not (np.isfinite(o).all() and np.isfinite(t).all()):
-        print(f"skip (non-finite) {name}")
-        return
-    rho = spearmanr(t, ref_test).statistic
-    if rho < 0.5:
-        print(f"skip (test order? rho={rho:.2f}) {name}")
+    reason = skip_reason(o, t, ref_test, NTR, NTE)
+    if reason:
+        print(f"skip ({reason}) {name}")
         return
     M[name] = (o, t)
 
@@ -47,9 +45,9 @@ for n in pd.read_csv("public/oof-bank/manifest.csv").name:
     if os.path.exists(po) and os.path.exists(pt):
         add("bank:" + n, L(po), L(pt))
 # Aman Atar q17 bundle
-z = np.load("public/q17/rank1_q17_streams.npz", allow_pickle=False)
-for k in z.files:
-    if k.startswith("oof_") and "test_" + k[4:] in z.files:
+z = load_npz("public/q17/rank1_q17_streams.npz")
+for k in z:
+    if k.startswith("oof_") and "test_" + k[4:] in z:
         add("q17:" + k[4:], z[k], z["test_" + k[4:]])
 # mathsonchain 17, weni pack: oof_<n>.npy / test_<n>.npy
 for d in ["math17", "weni"]:

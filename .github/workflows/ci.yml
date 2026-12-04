@@ -39,3 +39,39 @@ jobs:
         uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
         with:
           globs: "**/*.md"
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.13"
+      # Only untrusted.py is testable without the competition data; tests use synthetic arrays.
+      # uv.lock pins every test tool with hashes; --no-build installs wheels only.
+      - name: Install test tools
+        run: uv sync --locked --no-build
+      - name: Pytest
+        run: .venv/bin/pytest
+
+  fuzz:
+    name: Fuzz (Atheris)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.13"
+      - name: Install fuzzing tools
+        run: uv sync --locked --no-build
+      - name: Fuzz the untrusted-file reader for 2 minutes
+        env:
+          PYTHONPATH: .
+        run: .venv/bin/python fuzz/fuzz_untrusted.py -max_total_time=120 -rss_limit_mb=2048

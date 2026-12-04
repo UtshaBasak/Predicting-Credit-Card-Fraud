@@ -9,10 +9,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `untrusted.py`: reads downloaded prediction files without pickle and checks each array header
+  against the real file size before reading. `collect_public.py` now uses it.
+- Unit tests (`pytest`) and an Atheris fuzz target for `untrusted.py`, both run in CI. Their tools
+  are listed in `pyproject.toml` and locked with hashes in `uv.lock`.
 - CI, CodeQL, Lint, OpenSSF Scorecard, GitGuardian and Dependabot badges in the README.
 
 ### Fixed
 
+- The stack's test-order check no longer accepts a member whose test predictions are constant
+  (their rank correlation is NaN, which the old `rho < 0.5` test let through).
 - Files are now closed after writing, and other CodeQL findings are resolved.
 
 ## [1.0.0] - 2026-11-30

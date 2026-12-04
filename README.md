@@ -164,14 +164,11 @@ These tables are written by `make_results.py` from `oof/`, `results/stack_cv.csv
 
 ## Limitations
 
-- The best honest score is about 0.9525. The top of the public leaderboard is about 0.9705, and
-  this approach does not explain that gap.
 - The extra model types (TabM, RealMLP, the language model) and extra seeds each added 0.0001 AUC
   or less to the stack.
 - Only `untrusted.py` has automated tests and fuzzing. The training and stacking scripts need the
   competition data, which cannot be shipped, so CI checks them for lint, formatting and types
   only.
-- Run times are long and were measured on one laptop (12 CPU threads, GTX 1650 with 4 GB).
 - Only Windows was used to run the scripts.
 
 ## Development

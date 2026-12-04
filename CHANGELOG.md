@@ -11,7 +11,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - `untrusted.py`: reads downloaded prediction files without pickle and checks each array header
   against the real file size before reading. `collect_public.py` now uses it.
-- Unit tests (`pytest`) and an Atheris fuzz target for `untrusted.py`, both run in CI.
+- Unit tests (`pytest`) and an Atheris fuzz target for `untrusted.py`, both run in CI. Their tools
+  are locked with hashes in `requirements-dev.txt` (compiled from `requirements-dev.in`).
 - CI, CodeQL, Lint, OpenSSF Scorecard, GitGuardian and Dependabot badges in the README.
 
 ### Fixed

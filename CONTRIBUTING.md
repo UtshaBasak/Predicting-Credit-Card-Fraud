@@ -25,7 +25,7 @@ pre-commit install
 
 ```bash
 pre-commit run --all-files   # Ruff (lint + format), mypy, markdownlint, gitleaks, file checks
-pip install -r requirements-dev.txt
+pip install --require-hashes -r requirements-dev.txt
 pytest                       # unit tests for untrusted.py
 ```
 

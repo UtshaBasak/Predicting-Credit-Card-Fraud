@@ -189,7 +189,7 @@ so the submitted file was kept.
 ```bash
 pre-commit install            # optional: run the checks before each commit
 pre-commit run --all-files    # Ruff, mypy, markdownlint, gitleaks and file checks
-pip install -r requirements-dev.txt
+pip install --require-hashes -r requirements-dev.txt
 pytest                        # unit tests for untrusted.py, on synthetic arrays
 ```
 

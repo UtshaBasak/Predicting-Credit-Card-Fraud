@@ -54,7 +54,6 @@ for k in z.files:
 # mathsonchain 17, weni pack: oof_<n>.npy / test_<n>.npy
 for d in ["math17", "weni"]:
     for po in sorted(glob.glob(f"public/{d}/oof_*.npy")):
-        pt = po.replace("oof_", "test_", 1).replace(f"{d}{os.sep}test_", f"{d}{os.sep}test_")
         pt = os.path.join(os.path.dirname(po), "test_" + os.path.basename(po)[4:])
         if os.path.exists(pt):
             add(f"{d}:" + os.path.basename(po)[4:-4], L(po), L(pt))

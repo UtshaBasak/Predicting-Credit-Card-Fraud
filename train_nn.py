@@ -89,7 +89,8 @@ def make():
 def log(*s):
     m = time.strftime("%H:%M:%S ") + " ".join(map(str, s))
     print(m, flush=True)
-    open(f"nn_out/{a.model}.log", "a").write(m + "\n")
+    with open(f"nn_out/{a.model}.log", "a") as fh:
+        fh.write(m + "\n")
 
 
 if a.bench:

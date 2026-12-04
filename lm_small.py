@@ -45,7 +45,8 @@ K_OOF, K_TEST = int(os.environ.get("K_OOF", 8)), int(os.environ.get("K_TEST", 4)
 def log(*a):
     s = time.strftime("%H:%M:%S ") + " ".join(map(str, a))
     print(s, flush=True)
-    open(f"{OUT}/run.log", "a").write(s + "\n")
+    with open(f"{OUT}/run.log", "a") as fh:
+        fh.write(s + "\n")
 
 
 # ------------------------------------------------------------------ tokenisation
@@ -80,16 +81,16 @@ def build():
 
 
 class Rows:
-    def __init__(s, g):
-        s.g, s.t = g, torch.from_numpy(g["toks"]).to(dev)
-        s.T = int((g["toks"] >= 0).sum((1, 2)).max()) + 1
+    def __init__(self, g):
+        self.g, self.t = g, torch.from_numpy(g["toks"]).to(dev)
+        self.T = int((g["toks"] >= 0).sum((1, 2)).max()) + 1
 
-    def perm(s, n, gen):
-        return torch.rand(n, s.g["NC"], device=dev, generator=gen).argsort(1)
+    def perm(self, n, gen):
+        return torch.rand(n, self.g["NC"], device=dev, generator=gen).argsort(1)
 
-    def assemble(s, idx, lab, perm):
-        g, T, B = s.g, s.T, idx.numel()
-        seg = s.t[idx].long().gather(1, perm[:, :, None].expand(-1, -1, LMAX)).reshape(B, -1)
+    def assemble(self, idx, lab, perm):
+        g, T, B = self.g, self.T, idx.numel()
+        seg = self.t[idx].long().gather(1, perm[:, :, None].expand(-1, -1, LMAX)).reshape(B, -1)
         valid = seg >= 0
         pos = torch.where(valid, valid.cumsum(1), torch.full_like(seg, T + 1))  # position 0 = label
         buf = torch.full((B, T + 2), g["PAD"], dtype=torch.long, device=dev)
@@ -105,33 +106,33 @@ class Rows:
 
 
 class Block(nn.Module):
-    def __init__(s):
+    def __init__(self):
         super().__init__()
-        s.l1, s.l2 = nn.LayerNorm(D), nn.LayerNorm(D)
-        s.qkv, s.proj = nn.Linear(D, 3 * D), nn.Linear(D, D)
-        s.fc, s.out = nn.Linear(D, 4 * D), nn.Linear(4 * D, D)
+        self.l1, self.l2 = nn.LayerNorm(D), nn.LayerNorm(D)
+        self.qkv, self.proj = nn.Linear(D, 3 * D), nn.Linear(D, D)
+        self.fc, self.out = nn.Linear(D, 4 * D), nn.Linear(4 * D, D)
 
-    def forward(s, x):
+    def forward(self, x):
         B, T, _ = x.shape
-        q, k, v = s.qkv(s.l1(x)).split(D, 2)
+        q, k, v = self.qkv(self.l1(x)).split(D, 2)
         sh = lambda t: t.view(B, T, NH, D // NH).transpose(1, 2)
         a = F.scaled_dot_product_attention(sh(q), sh(k), sh(v), is_causal=True)
-        x = x + s.proj(a.transpose(1, 2).reshape(B, T, D))
-        return x + s.out(F.gelu(s.fc(s.l2(x))))
+        x = x + self.proj(a.transpose(1, 2).reshape(B, T, D))
+        return x + self.out(F.gelu(self.fc(self.l2(x))))
 
 
 class LM(nn.Module):
-    def __init__(s, V, T):
+    def __init__(self, V, T):
         super().__init__()
-        s.wte, s.wpe = nn.Embedding(V, D), nn.Embedding(T, D)
-        s.h = nn.ModuleList(Block() for _ in range(NL))
-        s.ln = nn.LayerNorm(D)
+        self.wte, self.wpe = nn.Embedding(V, D), nn.Embedding(T, D)
+        self.h = nn.ModuleList(Block() for _ in range(NL))
+        self.ln = nn.LayerNorm(D)
 
-    def forward(s, x):
-        h = s.wte(x) + s.wpe.weight[: x.shape[1]]
-        for b in s.h:
+    def forward(self, x):
+        h = self.wte(x) + self.wpe.weight[: x.shape[1]]
+        for b in self.h:
             h = b(h)
-        return s.ln(h) @ s.wte.weight.T
+        return self.ln(h) @ self.wte.weight.T
 
 
 def train(m, R, ytr, rows, epochs, seed, max_steps=None):
@@ -168,6 +169,7 @@ def train(m, R, ytr, rows, epochs, seed, max_steps=None):
                 torch.cuda.synchronize()
                 return step * BATCH / (time.time() - t0)
         log(f"  epoch {ep + 1}/{epochs} loss~{run:.4f} {(time.time() - t0) / 60:.1f} min")
+    return None
 
 
 @torch.no_grad()

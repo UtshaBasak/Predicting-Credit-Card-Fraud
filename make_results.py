@@ -52,8 +52,10 @@ for r in subs.sort_values("date").itertuples():
     lines.append(f"| `{r.fileName}` | {r.date[:16]} | {r.publicScore:.5f} |")
 table = "\n".join(lines)
 
-readme = open("README.md", encoding="utf-8").read()
+with open("README.md", encoding="utf-8") as fh:
+    readme = fh.read()
 start, end = "<!-- results:start -->", "<!-- results:end -->"
 new = re.sub(f"{re.escape(start)}.*?{re.escape(end)}", lambda _: f"{start}\n\n{table}\n\n{end}", readme, flags=re.S)
-open("README.md", "w", encoding="utf-8", newline="\n").write(new)
+with open("README.md", "w", encoding="utf-8", newline="\n") as fh:
+    fh.write(new)
 print(table)

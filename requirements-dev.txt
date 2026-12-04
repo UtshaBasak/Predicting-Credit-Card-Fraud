@@ -1,0 +1,5 @@
+# Test and fuzzing tools (CI). The scripts themselves need requirements.txt.
+numpy==2.5.5
+scipy==1.18.1
+pytest==9.2.0
+atheris==3.1.0; sys_platform == "linux"

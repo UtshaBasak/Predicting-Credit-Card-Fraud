@@ -25,9 +25,11 @@ pre-commit install
 
 ```bash
 pre-commit run --all-files   # Ruff (lint + format), mypy, markdownlint, gitleaks, file checks
+pip install -r requirements-dev.txt
+pytest                       # unit tests for untrusted.py
 ```
 
-CI runs the same checks. If a change touches models or the stack, rerun `bash restack.sh` and
+CI runs the same checks, plus a two-minute Atheris fuzz run of `untrusted.py` on Linux. If a change touches models or the stack, rerun `bash restack.sh` and
 `python make_results.py`, so the results tables come from real outputs.
 
 ## Conventions

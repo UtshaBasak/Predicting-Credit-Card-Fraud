@@ -164,8 +164,12 @@ so the submitted file was kept.
 ## Privacy and safety
 
 - The data is synthetic; no real cardholder data is involved.
-- Files downloaded from other competitors are treated as untrusted: they are loaded with
-  `allow_pickle=False`, their scripts are never run, and they are read with `python -P -E`.
+- Files downloaded from other competitors are treated as untrusted. `untrusted.py` parses them
+  without pickle and checks each array header against the real file size before reading, so a
+  malformed file is rejected instead of crashing the run or exhausting memory. Their scripts are
+  never run, and the collector runs with `python -P -E`.
+- `untrusted.py` has unit tests and an [Atheris](https://github.com/google/atheris) fuzz target,
+  both run in CI.
 - No credentials are stored here; the Kaggle token stays in your own `~/.kaggle/` folder.
 
 ## Limitations
@@ -174,8 +178,9 @@ so the submitted file was kept.
   this approach does not explain that gap.
 - The extra model types (TabM, RealMLP, the language model) and extra seeds each added 0.0001 AUC
   or less to the stack.
-- There are no automated tests: every script needs the competition data, which cannot be shipped.
-  CI checks lint, formatting and types only.
+- Only `untrusted.py` has automated tests and fuzzing. The training and stacking scripts need the
+  competition data, which cannot be shipped, so CI checks them for lint, formatting and types
+  only.
 - Run times are long and were measured on one laptop (12 CPU threads, GTX 1650 with 4 GB).
 - Only Windows was used to run the scripts.
 
@@ -184,6 +189,14 @@ so the submitted file was kept.
 ```bash
 pre-commit install            # optional: run the checks before each commit
 pre-commit run --all-files    # Ruff, mypy, markdownlint, gitleaks and file checks
+pip install -r requirements-dev.txt
+pytest                        # unit tests for untrusted.py, on synthetic arrays
+```
+
+The fuzz target runs on Linux only, because Atheris has no Windows wheels:
+
+```bash
+PYTHONPATH=. python fuzz/fuzz_untrusted.py -max_total_time=60
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how changes are made.

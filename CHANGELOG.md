@@ -20,6 +20,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The stack's test-order check no longer accepts a member whose test predictions are constant
   (their rank correlation is NaN, which the old `rho < 0.5` test let through).
 - Files are now closed after writing, and other CodeQL findings are resolved.
+- Dependabot no longer opens two identical pull requests for each `requirements.txt` update.
 
 ## [1.0.0] - 2026-11-30
 

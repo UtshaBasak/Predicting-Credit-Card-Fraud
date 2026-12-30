@@ -1,6 +1,11 @@
 name: GitGuardian scan
 
-on: [push, pull_request]
+# Pull requests are scanned by the pull_request run. Limiting push to main avoids scanning every
+# branch update twice, which used up the GitGuardian API quota.
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 permissions:
   contents: read

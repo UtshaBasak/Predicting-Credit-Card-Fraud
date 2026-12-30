@@ -22,6 +22,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Files are now closed after writing, and other CodeQL findings are resolved.
 - Dependabot no longer opens two identical pull requests for each `requirements.txt` update.
 
+### Security
+
+- `osv-scanner.toml` records why the LightGBM advisory GHSA-fhjh-xqqj-cjf5 does not affect this
+  project: it needs a crafted model file, and the scripts never load one. No fixed release exists.
+- CI runs Ruff and mypy from prebuilt wheels only, and the Scorecard workflow no longer uses
+  `read-all` permissions.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added

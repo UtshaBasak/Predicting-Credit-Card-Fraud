@@ -15,6 +15,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   are listed in `pyproject.toml` and locked with hashes in `uv.lock`.
 - CI, CodeQL, Lint, OpenSSF Scorecard, GitGuardian and Dependabot badges in the README.
 
+### Changed
+
+- GitGuardian scans each pull request update once instead of twice, to save API quota.
+
 ### Fixed
 
 - The stack's test-order check no longer accepts a member whose test predictions are constant

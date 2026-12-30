@@ -21,7 +21,7 @@ ydev = torch.as_tensor(np.maximum(y, 0), device="cuda")
 a, b = next(StratifiedKFold(5, shuffle=True, random_state=42).split(np.zeros(ntr), y[:ntr]))
 rs = np.random.RandomState(0)
 ev = np.r_[b[y[b] == 1], rs.choice(b[y[b] == 0], 18000, replace=False)]
-m = L.LM(g["V"], R.T + 1).to("cuda")
+m = L.LM(g["V"], R.seq_len + 1).to("cuda")
 for e in range(EP):
     L.train(m, R, ydev, a, 1, 10 + e)
     ll = L.score(m, R, ev, 4, 0, bs=1024)

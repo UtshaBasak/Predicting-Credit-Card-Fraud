@@ -82,15 +82,15 @@ def build():
 
 class Rows:
     def __init__(self, g):
-        self.g, self.t = g, torch.from_numpy(g["toks"]).to(dev)
-        self.T = int((g["toks"] >= 0).sum((1, 2)).max()) + 1
+        self.g, self.toks = g, torch.from_numpy(g["toks"]).to(dev)
+        self.seq_len = int((g["toks"] >= 0).sum((1, 2)).max()) + 1
 
     def perm(self, n, gen):
         return torch.rand(n, self.g["NC"], device=dev, generator=gen).argsort(1)
 
     def assemble(self, idx, lab, perm):
-        g, T, B = self.g, self.T, idx.numel()
-        seg = self.t[idx].long().gather(1, perm[:, :, None].expand(-1, -1, LMAX)).reshape(B, -1)
+        g, T, B = self.g, self.seq_len, idx.numel()
+        seg = self.toks[idx].long().gather(1, perm[:, :, None].expand(-1, -1, LMAX)).reshape(B, -1)
         valid = seg >= 0
         pos = torch.where(valid, valid.cumsum(1), torch.full_like(seg, T + 1))  # position 0 = label
         buf = torch.full((B, T + 2), g["PAD"], dtype=torch.long, device=dev)
@@ -218,9 +218,9 @@ if __name__ == "__main__":
     ntr, nte = g["ntr"], g["nte"]
     ydev = torch.as_tensor(np.maximum(y, 0), device=dev)
     folds = list(StratifiedKFold(5, shuffle=True, random_state=42).split(np.zeros(ntr), y[:ntr]))
-    log(f"V {g['V']} T {R.T} D {D} NL {NL} batch {BATCH} lr {LR}")
+    log(f"V {g['V']} T {R.seq_len} D {D} NL {NL} batch {BATCH} lr {LR}")
     if a.mode == "bench":
-        m = LM(g["V"], R.T + 1).to(dev)
+        m = LM(g["V"], R.seq_len + 1).to(dev)
         log(f"params {sum(p.numel() for p in m.parameters()) / 1e6:.2f}M")
         r = train(m, R, ydev, folds[0][0], 1, 0, max_steps=200)
         log(
@@ -237,7 +237,7 @@ if __name__ == "__main__":
                 log(f"fold {f} done already")
                 continue
             a_, b_ = folds[f]
-            m = LM(g["V"], R.T + 1).to(dev)
+            m = LM(g["V"], R.seq_len + 1).to(dev)
             log(f"fold {f}: training on {len(a_)} rows")
             train(m, R, ydev, a_, a.epochs, 10 + f)
             ll = score(m, R, b_, K_OOF, 100 + f)

@@ -73,7 +73,7 @@ for c in NUMS:
 for c1, c2 in itertools.combinations(DIGIT, 2):
     op = set(zip(O[c1], O[c2], strict=True))
     ART[f"pair_{c1}_{c2}"] = [int(p in op) for p in zip(D[c1], D[c2], strict=True)]
-ART = ART.values.astype(np.float32)
+ART = ART.to_numpy().astype(np.float32)
 print("art", ART.shape[1], flush=True)
 print("keys", K.shape[1], flush=True)
 

@@ -14,6 +14,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Unit tests (`pytest`) and an Atheris fuzz target for `untrusted.py`, both run in CI. Their tools
   are listed in `pyproject.toml` and locked with hashes in `uv.lock`.
 - CI, CodeQL, Lint, OpenSSF Scorecard, GitGuardian and Dependabot badges in the README.
+- README badges for SonarCloud code quality, scores, library versions, tooling and repository
+  activity. Scores and versions are read live from the files in this repository.
 
 ### Changed
 

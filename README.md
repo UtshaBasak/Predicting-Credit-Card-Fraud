@@ -7,17 +7,67 @@
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/UtshaBasak/Predicting-Credit-Card-Fraud/badge)](https://scorecard.dev/viewer/?uri=github.com/UtshaBasak/Predicting-Credit-Card-Fraud)
 [![GitGuardian scan](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/gitguardian.yml/badge.svg)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/actions/workflows/gitguardian.yml)
 [![Dependabot](https://img.shields.io/badge/dependabot-enabled-025E8C?logo=dependabot)](.github/dependabot.yml)
+[![Fuzzing: Atheris](https://img.shields.io/badge/fuzzing-Atheris-4285F4)](fuzz/fuzz_untrusted.py)
+[![Secret scanning: gitleaks](https://img.shields.io/badge/gitleaks-enabled-brightgreen)](.pre-commit-config.yaml)
+[![Security policy](https://img.shields.io/badge/security-policy-brightgreen)](SECURITY.md)
+
+<!-- Code quality -->
+[![Quality gate](https://sonarcloud.io/api/project_badges/measure?project=UtshaBasak_Predicting-Credit-Card-Fraud&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=UtshaBasak_Predicting-Credit-Card-Fraud)
+[![Security rating](https://sonarcloud.io/api/project_badges/measure?project=UtshaBasak_Predicting-Credit-Card-Fraud&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=UtshaBasak_Predicting-Credit-Card-Fraud)
+[![Reliability rating](https://sonarcloud.io/api/project_badges/measure?project=UtshaBasak_Predicting-Credit-Card-Fraud&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=UtshaBasak_Predicting-Credit-Card-Fraud)
+[![Maintainability rating](https://sonarcloud.io/api/project_badges/measure?project=UtshaBasak_Predicting-Credit-Card-Fraud&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=UtshaBasak_Predicting-Credit-Card-Fraud)
+[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=UtshaBasak_Predicting-Credit-Card-Fraud&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=UtshaBasak_Predicting-Credit-Card-Fraud)
+[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=UtshaBasak_Predicting-Credit-Card-Fraud&metric=bugs)](https://sonarcloud.io/summary/new_code?id=UtshaBasak_Predicting-Credit-Card-Fraud)
+[![Code smells](https://sonarcloud.io/api/project_badges/measure?project=UtshaBasak_Predicting-Credit-Card-Fraud&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=UtshaBasak_Predicting-Credit-Card-Fraud)
+[![Duplicated lines](https://sonarcloud.io/api/project_badges/measure?project=UtshaBasak_Predicting-Credit-Card-Fraud&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=UtshaBasak_Predicting-Credit-Card-Fraud)
+[![Technical debt](https://sonarcloud.io/api/project_badges/measure?project=UtshaBasak_Predicting-Credit-Card-Fraud&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=UtshaBasak_Predicting-Credit-Card-Fraud)
+[![Lines of code](https://sonarcloud.io/api/project_badges/measure?project=UtshaBasak_Predicting-Credit-Card-Fraud&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=UtshaBasak_Predicting-Credit-Card-Fraud)
 
 <!-- Package -->
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue?logo=python&logoColor=white)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Kaggle: Playground S6E11](https://img.shields.io/badge/Kaggle-Playground%20S6E11-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/competitions/playground-series-s6e11)
+[![Nested CV AUC](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FUtshaBasak%2FPredicting-Credit-Card-Fraud%2Fmain%2Fresults%2Fstack_cv.csv&search=0%5C.1%2C%5Cd%2B%2C%28%5B%5Cd.%5D%2B%29&replace=%241&label=nested%20CV%20AUC&color=success)](#results)
+[![Public leaderboard AUC](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FUtshaBasak%2FPredicting-Credit-Card-Fraud%2Fmain%2Fresults%2Fkaggle_submissions.csv&search=2026-11-19%2019%3A26.%2A%3F%280%5C.95%5Cd%2B%29&replace=%241&label=public%20LB%20AUC&color=20BEFF&logo=kaggle&logoColor=white)](#results)
+[![Status: final](https://img.shields.io/badge/status-final-blue)](CHANGELOG.md)
+[![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D4)](#limitations)
+
+<!-- Libraries (versions read from requirements.txt) -->
+[![scikit-learn](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FUtshaBasak%2FPredicting-Credit-Card-Fraud%2Fmain%2Frequirements.txt&search=scikit-learn%3D%3D%28%5CS%2B%29&replace=%241&label=scikit-learn&color=F7931E&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![LightGBM](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FUtshaBasak%2FPredicting-Credit-Card-Fraud%2Fmain%2Frequirements.txt&search=lightgbm%3D%3D%28%5CS%2B%29&replace=%241&label=LightGBM&color=2C7A3F)](https://lightgbm.readthedocs.io/)
+[![XGBoost](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FUtshaBasak%2FPredicting-Credit-Card-Fraud%2Fmain%2Frequirements.txt&search=xgboost%3D%3D%28%5CS%2B%29&replace=%241&label=XGBoost&color=337AB7)](https://xgboost.readthedocs.io/)
+[![CatBoost](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FUtshaBasak%2FPredicting-Credit-Card-Fraud%2Fmain%2Frequirements.txt&search=catboost%3D%3D%28%5CS%2B%29&replace=%241&label=CatBoost&color=FFCC00)](https://catboost.ai/)
+[![PyTorch](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FUtshaBasak%2FPredicting-Credit-Card-Fraud%2Fmain%2Frequirements.txt&search=torch%3D%3D%28%5CS%2B%29&replace=%241&label=PyTorch&color=EE4C2C&logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![pytabkit](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FUtshaBasak%2FPredicting-Credit-Card-Fraud%2Fmain%2Frequirements.txt&search=pytabkit%3D%3D%28%5CS%2B%29&replace=%241&label=pytabkit&color=6A5ACD)](https://github.com/dholzmueller/pytabkit)
+[![NumPy](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FUtshaBasak%2FPredicting-Credit-Card-Fraud%2Fmain%2Frequirements.txt&search=numpy%3D%3D%28%5CS%2B%29&replace=%241&label=NumPy&color=013243&logo=numpy&logoColor=white)](https://numpy.org/)
+[![pandas](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FUtshaBasak%2FPredicting-Credit-Card-Fraud%2Fmain%2Frequirements.txt&search=pandas%3D%3D%28%5CS%2B%29&replace=%241&label=pandas&color=150458&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![SciPy](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FUtshaBasak%2FPredicting-Credit-Card-Fraud%2Fmain%2Frequirements.txt&search=scipy%3D%3D%28%5CS%2B%29&replace=%241&label=SciPy&color=8CAAE6&logo=scipy&logoColor=white)](https://scipy.org/)
 
 <!-- Tooling and conventions -->
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Checked with mypy](https://img.shields.io/badge/mypy-checked-2A6DB2)](https://mypy-lang.org/)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-FAB040?logo=pre-commit&logoColor=white)](.pre-commit-config.yaml)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org/)
+[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
+[![Tested with pytest](https://img.shields.io/badge/tested%20with-pytest-0A9EDC?logo=pytest&logoColor=white)](tests/test_untrusted.py)
+[![markdownlint](https://img.shields.io/badge/markdownlint-enabled-000000?logo=markdown&logoColor=white)](.markdownlint-cli2.jsonc)
+[![Contributor Covenant 2.1](https://img.shields.io/badge/Contributor%20Covenant-2.1-4BAAAA?logo=contributorcovenant&logoColor=white)](CODE_OF_CONDUCT.md)
+[![Keep a Changelog 1.1.0](https://img.shields.io/badge/Keep%20a%20Changelog-1.1.0-E05735?logo=keepachangelog&logoColor=white)](CHANGELOG.md)
+[![Semantic Versioning 2.0.0](https://img.shields.io/badge/SemVer-2.0.0-3F4551?logo=semver&logoColor=white)](https://semver.org/spec/v2.0.0.html)
+
+<!-- Repository -->
+[![Last commit](https://img.shields.io/github/last-commit/UtshaBasak/Predicting-Credit-Card-Fraud)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/commits/main)
+[![Commit activity](https://img.shields.io/github/commit-activity/m/UtshaBasak/Predicting-Credit-Card-Fraud)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/graphs/commit-activity)
+[![Open issues](https://img.shields.io/github/issues/UtshaBasak/Predicting-Credit-Card-Fraud)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/issues)
+[![Open pull requests](https://img.shields.io/github/issues-pr/UtshaBasak/Predicting-Credit-Card-Fraud)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/pulls)
+[![Closed pull requests](https://img.shields.io/github/issues-pr-closed/UtshaBasak/Predicting-Credit-Card-Fraud)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/pulls?q=is%3Apr+is%3Aclosed)
+[![Discussions](https://img.shields.io/github/discussions/UtshaBasak/Predicting-Credit-Card-Fraud)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/discussions)
+[![Top language](https://img.shields.io/github/languages/top/UtshaBasak/Predicting-Credit-Card-Fraud)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud)
+[![Code size](https://img.shields.io/github/languages/code-size/UtshaBasak/Predicting-Credit-Card-Fraud)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud)
+[![Repository size](https://img.shields.io/github/repo-size/UtshaBasak/Predicting-Credit-Card-Fraud)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud)
+[![Created](https://img.shields.io/github/created-at/UtshaBasak/Predicting-Credit-Card-Fraud)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/commits/main)
+[![Stars](https://img.shields.io/github/stars/UtshaBasak/Predicting-Credit-Card-Fraud)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud)
+[![Forks](https://img.shields.io/github/forks/UtshaBasak/Predicting-Credit-Card-Fraud)](https://github.com/UtshaBasak/Predicting-Credit-Card-Fraud/forks)
 
 **A stacked ensemble that predicts credit card fraud for the Kaggle Playground Series S6E11
 competition.**

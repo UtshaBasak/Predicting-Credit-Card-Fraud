@@ -1,20 +1,13 @@
 version: 2
 updates:
-  - package-ecosystem: pip
-    directory: /
-    schedule:
-      interval: weekly
-    groups:
-      python-dependencies:
-        patterns: ["*"]
-    open-pull-requests-limit: 5
-
+  # uv covers requirements.txt as well as pyproject.toml and uv.lock. A separate pip entry would
+  # open a second, identical pull request for every requirements.txt update.
   - package-ecosystem: uv
     directory: /
     schedule:
       interval: weekly
     groups:
-      dev-tools:
+      python-dependencies:
         patterns: ["*"]
 
   - package-ecosystem: github-actions

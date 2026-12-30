@@ -1,0 +1,6 @@
+# Known vulnerabilities that do not affect this project. Read by OSV-Scanner and OpenSSF Scorecard.
+
+[[IgnoredVulns]]
+id = "GHSA-fhjh-xqqj-cjf5" # CVE-2026-92786, LightGBM through 4.7.0; no fixed release yet
+ignoreUntil = 2027-06-30 # check again: upgrade LightGBM once a fixed release exists
+reason = "Needs a crafted LightGBM text model and SHAP prediction. The scripts only train their own models; they never load a model file or compute SHAP values."

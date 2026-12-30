@@ -11,8 +11,9 @@ on:
 permissions:
   contents: read
 
+# Every run on main gets its own group, so quick merges never cancel each other's runs.
 concurrency:
-  group: ${{ github.workflow }}
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
   cancel-in-progress: true
 
 jobs:

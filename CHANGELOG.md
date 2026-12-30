@@ -20,6 +20,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - GitGuardian scans each pull request update once instead of twice, to save API quota.
+- Workflow runs on `main` are never cancelled by a later merge, so the README badges no longer show
+  "failing" after two quick merges.
 
 ### Fixed
 
